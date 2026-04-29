@@ -124,3 +124,14 @@ STATIC_URL = 'static/'
 
 MEDIA_URL = 'media/'
 MEDIA_ROOT = os.path.join(BASE_DIR, 'media')
+
+
+# Email settings for Gmail
+EMAIL_BACKEND = "django.core.mail.backends.smtp.EmailBackend"
+EMAIL_HOST = "smtp.gmail.com"
+EMAIL_PORT = 587
+EMAIL_USE_TLS = True
+EMAIL_HOST_USER = "kostik.kocherga@gmail.com"  # Замените на ваш Gmail логин
+EMAIL_HOST_PASSWORD = "tgoq fqyp clzw bidc"  # Используйте app password, не обычный пароль
+DEFAULT_FROM_EMAIL = "devjournal@example.com"  # От кого отправлять письма
+MY_EMAIL = "kostik.kocherga@gmail.com"  # Ваш email для получения сообщений
