@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- Книга -->
+  <rect x="12" y="8" width="40" height="48" rx="8" fill="#0f172a"></rect>
+  
+  <!-- Скобки кода -->
+  <text x="32" y="38" text-anchor="middle" font-size="24" fill="white" font-family="monospace">
+    {}
+  </text>
+
+  <!-- Закладка -->
+  <polygon points="28,56 36,56 32,62" fill="#7c3aed"></polygon>
+
+  <!-- Кольца -->
+  <circle cx="12" cy="20" r="2" fill="#7c3aed"></circle>
+  <circle cx="12" cy="32" r="2" fill="#7c3aed"></circle>
+  <circle cx="12" cy="44" r="2" fill="#7c3aed"></circle>
+</svg>
