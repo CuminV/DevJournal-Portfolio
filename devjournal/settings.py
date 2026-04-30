@@ -141,3 +141,11 @@ MY_EMAIL = "kostik.kocherga@gmail.com"
 
 # Honeypot settings
 HONEYPOT_FIELD_NAME = 'contact_hp'  
+
+
+#Cache settings
+CACHES = {
+    'default': {
+        'BACKEND': 'django.core.cache.backends.locmem.LocMemCache',
+    }
+}

@@ -52,6 +52,9 @@
             {% if success %}
                 <div class="success-message">Your message has been sent successfully.</div>
             {% endif %}
+            {% if rate_limited %}
+                <div class="error-message">Too many requests. Please try again later.</div>
+            {% endif %}
 
             <form method="post" class="contact-form">
                 {% csrf_token %}
@@ -70,10 +73,12 @@
                 </div>
                 <label class="form-field">
                     <span>Your Message</span>
-                    <textarea name="message" class="contact-textarea" 
-                        placeholder="Write your message" minlength="10" required>
-                        {{ form.message.value|default_if_none:'' }}
-                    </textarea>
+                    <textarea 
+                        name="message" 
+                        class="contact-textarea" 
+                        placeholder="Write your message" 
+                        minlength="10" 
+                        required>{{ form.message.value|default_if_none:'' }}</textarea>
                     {% if form.message.errors %}
                        <small>{{ form.message.errors|striptags }}</small>
                     {% endif %}

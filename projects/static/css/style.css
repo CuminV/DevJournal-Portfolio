@@ -441,13 +441,23 @@ html {
     box-shadow: 0 10px 30px rgba(125, 182, 255, 0.3);
 }
 
-.success-message {
+.success-message,
+.error-message {
     padding: 0.9rem 1.1rem;
     border-radius: 12px;
+    margin-bottom: 0.75rem;
+}
+
+.success-message {
     border: 1px solid rgba(99, 255, 200, 0.25);
     background: rgba(99, 255, 200, 0.1);
     color: #d7ffe7;
-    margin-bottom: 0.75rem;
+}
+
+.error-message {
+    border: 1px solid rgba(255, 99, 132, 0.28);
+    background: rgba(255, 99, 132, 0.1);
+    color: #ffe1e8;
 }
 
 /* ========== FOOTER ========== */
