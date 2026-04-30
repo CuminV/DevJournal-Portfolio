@@ -1,5 +1,5 @@
 {% extends "projects/base.html" %}
-
+{% load honeypot %}
 {% block title %}DevJournal | Portfolio{% endblock %}
 
 {% block content %}
@@ -55,19 +55,28 @@
 
             <form method="post" class="contact-form">
                 {% csrf_token %}
+                {% render_honeypot_field %}
                 <div class="form-grid">
                     <label class="form-field">
                         <span>Your Name</span>
-                        <input type="text" name="name" class="contact-input" placeholder="Enter your name" required>
+                        <input type="text" name="name" class="contact-input" 
+                        placeholder="Enter your name" required>
                     </label>
                     <label class="form-field">
                         <span>Your Email</span>
-                        <input type="email" name="email" class="contact-input" placeholder="Enter your email" required>
+                        <input type="email" name="email" class="contact-input" 
+                        placeholder="Enter your email" required>
                     </label>
                 </div>
                 <label class="form-field">
                     <span>Your Message</span>
-                    <textarea name="message" class="contact-textarea" placeholder="Write your message" required></textarea>
+                    <textarea name="message" class="contact-textarea" 
+                        placeholder="Write your message" minlength="10" required>
+                        {{ form.message.value|default_if_none:'' }}
+                    </textarea>
+                    {% if form.message.errors %}
+                       <small>{{ form.message.errors|striptags }}</small>
+                    {% endif %}
                 </label>
                 <button type="submit" class="contact-btn">Send Message</button>
             </form>

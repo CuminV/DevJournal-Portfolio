@@ -35,6 +35,8 @@ INSTALLED_APPS = [
     #My apps
     'projects',
     
+    #Other apps
+    'honeypot',
     
     #Django apps
     'django.contrib.admin',
@@ -131,7 +133,11 @@ EMAIL_BACKEND = "django.core.mail.backends.smtp.EmailBackend"
 EMAIL_HOST = "smtp.gmail.com"
 EMAIL_PORT = 587
 EMAIL_USE_TLS = True
-EMAIL_HOST_USER = "kostik.kocherga@gmail.com"  # Замените на ваш Gmail логин
-EMAIL_HOST_PASSWORD = "tgoq fqyp clzw bidc"  # Используйте app password, не обычный пароль
-DEFAULT_FROM_EMAIL = "devjournal@example.com"  # От кого отправлять письма
-MY_EMAIL = "kostik.kocherga@gmail.com"  # Ваш email для получения сообщений
+EMAIL_HOST_USER = "kostik.kocherga@gmail.com"  
+EMAIL_HOST_PASSWORD = "tgoq fqyp clzw bidc"  
+DEFAULT_FROM_EMAIL = "devjournal@example.com"  
+MY_EMAIL = "kostik.kocherga@gmail.com"  
+
+
+# Honeypot settings
+HONEYPOT_FIELD_NAME = 'contact_hp'  

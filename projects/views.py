@@ -5,8 +5,9 @@ from django.shortcuts import get_object_or_404
 from django.core.mail import EmailMessage
 from .forms import ContactForm
 from django.conf import settings
+from honeypot.decorators import check_honeypot
 
-
+@check_honeypot
 def project_list(request: HttpRequest):
     projects = Project.objects.all()
     success = False
