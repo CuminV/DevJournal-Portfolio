@@ -15,10 +15,10 @@
             <div class="nav-container">
                 <div class="logo"><a href="/">DevJournal</a></div>
                 <ul class="nav-links">
-                    <li><a href="#hero" class="nav-link">Home</a></li>
-                    <li><a href="#hero-about" class="nav-link">About</a></li>
-                    <li><a href="#hero-projects" class="nav-link">Projects</a></li>
-                    <li><a href="#contact" class="nav-link">Contact</a></li>
+                    <li><a href="{% url 'projects:index' %}#hero" class="nav-link">Home</a></li>
+                    <li><a href="{% url 'projects:index' %}#hero-about" class="nav-link">About</a></li>
+                    <li><a href="{% url 'projects:index' %}#hero-projects" class="nav-link">Projects</a></li>
+                    <li><a href="{% url 'projects:index' %}#contact" class="nav-link">Contact</a></li>
                 </ul>
             </div>
         </nav>
@@ -31,10 +31,10 @@
 
     <footer class="footer">
          <a href="https://github.com/CuminV" target="_blank" rel="noopener noreferrer">
-            <img src="static/img/github.svg" alt="GitHub" class="footer-icons">
+            <img src="{% static 'img/github.svg' %}" alt="GitHub" class="footer-icons">
         </a>
         <a href="https://www.linkedin.com/in/konstantin-kocherha/" target="_blank" rel="noopener noreferrer">
-            <img src="static/img/linkedin.svg" alt="LinkedIn" class="footer-icons">
+            <img src="{% static 'img/linkedin.svg' %}" alt="LinkedIn" class="footer-icons">
         </a>
         <p>&copy; 2026 DevJournal. All rights reserved.</p>
        
