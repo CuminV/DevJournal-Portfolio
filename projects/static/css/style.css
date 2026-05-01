@@ -398,7 +398,7 @@ html {
     border: 1px solid rgba(125, 182, 255, 0.15);
     background: rgba(255, 255, 255, 0.04);
     color: #f5f7ff;
-    font-size: 0.95rem;
+    font-size: 0.9rem;
     outline: none;
     transition: border-color 0.25s ease, background 0.25s ease;
 }
