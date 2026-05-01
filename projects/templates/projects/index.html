@@ -1,9 +1,63 @@
 {% extends "projects/base.html" %}
 {% load honeypot %}
+{% load static %}
 {% block title %}DevJournal | Portfolio{% endblock %}
 
 {% block content %}
-    <section class="hero" id="hero">
+    <section class='hero' id='hero'>
+        <div class='hero-content'>
+            <h1 class='hero-title'>Welcome to My Portfolio</h1>
+            <p class='hero-subtitle'>Discover my projects, skills, and experience 
+                in software development.</p>
+            <a class="hero-btn" href="#hero-about">More about me ⬇</a>
+        </div>
+    </section>
+    <section class='hero-about' id='hero-about'>
+        <div class='hero-content'>
+            <h1 class='hero-title'>About Me</h1>
+        </div>
+    </section>
+    <section class="about-me">
+        <div class="about-content">
+            <img class="profile-image" src="{% static 'img/profile.svg' %}" alt="Profile Image">
+            <div class="about-text">
+                <p>I'm a beginner back-end developer with some experience building 
+                    web applications, APIs, and more. I enjoy learning new technologies 
+                    and applying them to real-world problems. Below you can find some 
+                    of my real-world commercial and pet projects.
+                </p>
+            </div>
+        </div>
+        <div class="stack-content">
+            <h2>Tech Stack</h2>
+            <div class="stack-icons">
+                <div class="stack-item">
+                    <img src="{% static 'img/python.svg' %}" alt="Python" class="stack-icon">
+                    <span>Python</span>
+                </div>
+                <div class="stack-item">
+                    <img src="{% static 'img/django.svg' %}" alt="Django" class="stack-icon">
+                    <span>Django</span>
+                </div>
+                <div class="stack-item">
+                    <img src="{% static 'img/postgresql.svg' %}" alt="PostgreSQL" class="stack-icon">
+                    <span>PostgreSQL</span>
+                </div>
+                <div class="stack-item">
+                    <img src="{% static 'img/git.svg' %}" alt="Git" class="stack-icon">
+                    <span>Git</span>
+                </div>
+                <div class="stack-item">
+                    <img src="{% static 'img/docker.svg' %}" alt="Docker" class="stack-icon">
+                    <span>Docker</span>
+                </div>
+                <div class="stack-item">
+                    <img src="{% static 'img/redis.svg' %}" alt="Redis" class="stack-icon">
+                    <span>Redis</span>
+            </div>
+        </div>
+    </section>
+    <section class="hero-projects" id="hero-projects">
         <div class="hero-content">
             <h1 class="hero-title">My Projects</h1>
             <p class="hero-subtitle">Explore my latest work and discover what 
