@@ -573,11 +573,25 @@ html {
     gap: 0.75rem;
 }
 
-.project-tech-badge {
-    padding: 0.55rem 0.85rem;
+.tech-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
+    min-height: 44px;
+    padding: 0.45rem 0.75rem;
     border-radius: 999px;
-    background: rgba(99, 255, 200, 0.1);
-    border: 1px solid rgba(99, 255, 200, 0.2);
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(125, 182, 255, 0.14);
+}
+
+.tech-icon {
+    width: 28px;
+    height: 28px;
+    flex: 0 0 28px;
+    object-fit: contain;
+}
+
+.project-tech-badge {
     color: #d7ffe7;
     font-size: 0.82rem;
     font-weight: 700;
@@ -913,6 +927,17 @@ html {
 
     .project-tech-list {
         justify-content: flex-start;
+    }
+
+    .tech-item {
+        min-height: 40px;
+        padding: 0.4rem 0.65rem;
+    }
+
+    .tech-icon {
+        width: 24px;
+        height: 24px;
+        flex-basis: 24px;
     }
 
     .project-detail-grid,

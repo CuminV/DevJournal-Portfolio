@@ -7,7 +7,7 @@
     <section class="project-detail-hero{% if not project.image %} project-detail-hero-solo{% endif %}">
         <div class="project-detail-hero-content">
             <a href="{% url 'projects:index' %}#projects" class="project-back-link">
-                Back to projects
+                ← Back to projects
             </a>
             <div class="project-detail-heading">
                 <p class="project-eyebrow">Project Case Study</p>
@@ -40,7 +40,14 @@
                 <h2>Tech Stack</h2>
                 <div class="project-tech-list">
                     {% for technology in project.technologies.all %}
-                        <span class="project-tech-badge">{{ technology.name }}</span>
+                        <div class="tech-item">
+                            <img
+                                src="{% static 'img/' %}{{ technology.slug }}.svg"
+                                alt="{{ technology.name }}"
+                                class="tech-icon"
+                            >
+                            <span class="project-tech-badge">{{ technology.name }}</span>
+                        </div>
                     {% endfor %}
                 </div>
             </div>

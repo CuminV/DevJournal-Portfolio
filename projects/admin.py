@@ -8,7 +8,9 @@ class ProjectAdmin(admin.ModelAdmin):
 
 @admin.register(Technology)
 class TechnologyAdmin(admin.ModelAdmin):
-    list_display = ['name']
+    list_display = ['name', 'slug']
+    prepopulated_fields = {'slug': ('name',)}
+
 
 @admin.register(ProjectImage)
 class ProjectImageAdmin(admin.ModelAdmin):
