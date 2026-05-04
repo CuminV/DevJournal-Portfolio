@@ -4,6 +4,91 @@
 {% block title %}DevJournal | {{ project.title }}{% endblock %}
 
 {% block content %}
-    <h1>{{ project.title }}</h1>
-    <p>{{ project.description }}</p>
+    <section class="project-detail-hero{% if not project.image %} project-detail-hero-solo{% endif %}">
+        <div class="project-detail-hero-content">
+            <a href="{% url 'projects:index' %}#projects" class="project-back-link">
+                Back to projects
+            </a>
+            <div class="project-detail-heading">
+                <p class="project-eyebrow">Project Case Study</p>
+                <h1>{{ project.title }}</h1>
+                {% if project.short_description %}
+                    <p>{{ project.short_description }}</p>
+                {% endif %}
+            </div>
+
+            <div class="project-detail-actions">
+                {% if project.url %}
+                    <a href="{{ project.url }}" target="_blank" rel="noopener noreferrer" class="project-btn project-btn-primary">
+                        Visit Project
+                    </a>
+                {% endif %}
+                <a href="{% url 'projects:index' %}#contact" class="project-btn project-btn-secondary">
+                    Discuss Work
+                </a>
+            </div>
+        </div>
+
+        {% if project.image %}
+            <img class="project-detail-cover" src="{{ project.image.url }}" alt="{{ project.title }}">
+        {% endif %}
+    </section>
+
+    <section class="project-detail-page">
+        {% if project.technologies.all %}
+            <div class="project-tech-panel">
+                <h2>Tech Stack</h2>
+                <div class="project-tech-list">
+                    {% for technology in project.technologies.all %}
+                        <span class="project-tech-badge">{{ technology.name }}</span>
+                    {% endfor %}
+                </div>
+            </div>
+        {% endif %}
+
+        <div class="project-detail-grid">
+            {% if project.project_target %}
+                <article class="project-detail-card">
+                    <span class="project-card-number">01</span>
+                    <h2>Project Target</h2>
+                    <p>{{ project.project_target|linebreaksbr }}</p>
+                </article>
+            {% endif %}
+
+            {% if project.main_functionality %}
+                <article class="project-detail-card">
+                    <span class="project-card-number">02</span>
+                    <h2>Main Functionality</h2>
+                    <p>{{ project.main_functionality|linebreaksbr }}</p>
+                </article>
+            {% endif %}
+
+            {% if project.project_architecture %}
+                <article class="project-detail-card project-detail-card-wide">
+                    <span class="project-card-number">03</span>
+                    <h2>Architecture</h2>
+                    <p>{{ project.project_architecture|linebreaksbr }}</p>
+                </article>
+            {% endif %}
+        </div>
+
+        <section class="project-gallery-section">
+            <div class="project-gallery-header">
+                <p class="project-eyebrow">Screenshots</p>
+                <h2>Project Gallery</h2>
+            </div>
+
+            {% if project.project_images.all %}
+                <div class="project-gallery">
+                    {% for project_image in project.project_images.all %}
+                        <img src="{{ project_image.image.url }}" alt="{{ project.title }} screenshot {{ forloop.counter }}">
+                    {% endfor %}
+                </div>
+            {% else %}
+                <div class="project-empty-gallery">
+                    No project images available yet.
+                </div>
+            {% endif %}
+        </section>
+    </section>
 {% endblock %}
