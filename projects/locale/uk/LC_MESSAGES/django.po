@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-05-05 10:39+0300\n"
+"POT-Creation-Date: 2026-05-05 21:16+0300\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -33,11 +33,11 @@ msgstr "Ваша електронна пошта"
 msgid "Your Message"
 msgstr "Ваше повідомлення"
 
-#: .\projects\models.py:31
+#: .\projects\models.py:32
 msgid "Project"
 msgstr "Проект"
 
-#: .\projects\models.py:32 .\projects\templates\projects\base.html:22
+#: .\projects\models.py:33 .\projects\templates\projects\base.html:22
 msgid "Projects"
 msgstr "Проекти"
 
@@ -57,7 +57,7 @@ msgstr "Про мене"
 msgid "Contact"
 msgstr "Контакти"
 
-#: .\projects\templates\projects\base.html:41
+#: .\projects\templates\projects\base.html:60
 msgid "© 2026 DevJournal. All rights reserved."
 msgstr "© 2026 DevJournal. Всі права захищені."
 
@@ -86,13 +86,14 @@ msgid ""
 "                    and applying them to real-world problems. Below you can "
 "find some \n"
 "                    of my real-world commercial and pet projects."
-msgstr "Я початківець back-end розробник з деяким досвідом створення \n"
+msgstr ""
+"Я початківець back-end розробник з деяким досвідом створення \n"
 "веб-додатків, API та іншого. Мені подобається вивчати нові технології \n"
 "і застосовувати їх до реальних проблем. Нижче ви можете знайти деякі \n"
 "мої реальні комерційні та пет-проекти."
 
 #: .\projects\templates\projects\index.html:32
-#: .\projects\templates\projects\project_detail.html:41
+#: .\projects\templates\projects\project_detail.html:46
 msgid "Tech Stack"
 msgstr "Технології"
 
@@ -150,7 +151,7 @@ msgstr "Відправити повідомлення"
 
 #: .\projects\templates\projects\project_detail.html:11
 msgid "← Back to projects"
-msgstr "Назад до проектів"
+msgstr "← Назад до проектів"
 
 #: .\projects\templates\projects\project_detail.html:14
 msgid "Project Case Study"
@@ -160,26 +161,30 @@ msgstr "Проект - кейс"
 msgid "Discuss Work"
 msgstr "Обговорити роботу"
 
-#: .\projects\templates\projects\project_detail.html:61
+#: .\projects\templates\projects\project_detail.html:32
+msgid "View Code"
+msgstr "Переглянути код"
+
+#: .\projects\templates\projects\project_detail.html:66
 msgid "Project Target"
 msgstr "Ціль проекту"
 
-#: .\projects\templates\projects\project_detail.html:69
+#: .\projects\templates\projects\project_detail.html:74
 msgid "Main Functionality"
 msgstr "Основна функціональність"
 
-#: .\projects\templates\projects\project_detail.html:77
+#: .\projects\templates\projects\project_detail.html:82
 msgid "Architecture"
 msgstr "Архітектура"
 
-#: .\projects\templates\projects\project_detail.html:85
+#: .\projects\templates\projects\project_detail.html:90
 msgid "Screenshots"
 msgstr "Знімки екрана"
 
-#: .\projects\templates\projects\project_detail.html:86
+#: .\projects\templates\projects\project_detail.html:91
 msgid "Project Gallery"
 msgstr "Галерея проектів"
 
-#: .\projects\templates\projects\project_detail.html:105
+#: .\projects\templates\projects\project_detail.html:110
 msgid "No project images available yet."
 msgstr "Зображень проекту ще немає."

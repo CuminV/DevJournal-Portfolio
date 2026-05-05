@@ -21,6 +21,25 @@
                     <li><a href="{% url 'projects:index' %}#hero-about" class="nav-link">{% trans "About" %}</a></li>
                     <li><a href="{% url 'projects:index' %}#hero-projects" class="nav-link">{% trans "Projects" %}</a></li>
                     <li><a href="{% url 'projects:index' %}#contact" class="nav-link">{% trans "Contact" %}</a></li>
+                    <div class='locale-switcher'>
+                        <form action="{% url 'set_language' %}" method="post" style="display:inline;">
+                            {% csrf_token %}
+                            <input type="hidden" name="language" value="en">
+                            <input type="hidden" name="next" value="{{ request.path }}">
+                            <button type="submit" class="nav-link" style="background:none;border:none;padding:0;cursor:pointer;">
+                                EN
+                            </button>
+                        </form>
+                        <span class="divider">|</span>
+                        <form action="{% url 'set_language' %}" method="post" style="display:inline;">
+                            {% csrf_token %}
+                            <input type="hidden" name="language" value="uk">
+                            <input type="hidden" name="next" value="{{ request.path }}">
+                            <button type="submit" class="nav-link" style="background:none;border:none;padding:0;cursor:pointer;">
+                                UK
+                            </button>
+                        </form>
+                    </div>
                 </ul>
             </div>
         </nav>
@@ -38,7 +57,7 @@
         <a href="https://www.linkedin.com/in/konstantin-kocherha/" target="_blank" rel="noopener noreferrer">
             <img src="{% static 'img/linkedin.svg' %}" alt="LinkedIn" class="footer-icons">
         </a>
-    {% trans "© 2026 DevJournal. All rights reserved." %}
+        <p>{% trans "© 2026 DevJournal. All rights reserved." %}</p>    
     </footer>
     <script src="https://cdn.jsdelivr.net/npm/glightbox/dist/js/glightbox.min.js"></script>
     <script>

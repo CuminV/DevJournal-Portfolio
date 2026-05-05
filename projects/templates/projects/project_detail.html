@@ -24,9 +24,16 @@
                         {% trans "Visit Project" %}
                     </a>
                 {% endif %}
-                <a href="{% url 'projects:index' %}#contact" class="project-btn project-btn-secondary">
-                    {% trans "Discuss Work" %}
-                </a>
+                <div class="secondary-buttons">
+                    {% if project.url_git %}
+                        <a href="{{ project.url_git }}" target="_blank" rel="noopener noreferrer" class="project-btn project-btn-secondary">
+                        {% trans "View Code" %}
+                        </a>
+                    {% endif %}
+                    <a href="{% url 'projects:index' %}#contact" class="project-btn project-btn-secondary">
+                        {% trans "Discuss Work" %}
+                    </a>
+                </div>
             </div>
         </div>
 

@@ -141,6 +141,12 @@ html {
     width: 100%;
 }
 
+.locale-switcher {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
 /* ========== MAIN CONTENT ========== */
 .main {
     position: relative;
@@ -400,9 +406,8 @@ html {
 
 .project-links {
     display: flex;
-    gap: 1.5rem;
-    margin-top: 1rem;
     flex-wrap: wrap;
+    gap: 1.5rem;
 }
 
 .project-btn {
@@ -428,6 +433,13 @@ html {
 .project-btn-primary:hover {
     background: linear-gradient(135deg, #5a8dd8, #3d5fa8);
     box-shadow: 0 10px 30px rgba(125, 182, 255, 0.3);
+}
+
+.secondary-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    margin-top: 2rem;
 }
 
 .project-btn-secondary {

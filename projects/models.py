@@ -19,6 +19,7 @@ class Project(models.Model):
     
     image = models.ImageField(upload_to='project/main/', blank=True, null=True)
     url = models.URLField(blank=True)
+    url_git = models.URLField(blank=True)
     
     technologies = models.ManyToManyField(Technology, related_name='projects', blank=True)
     
