@@ -1,35 +1,35 @@
 {% extends "projects/base.html" %}
 {% load honeypot %}
 {% load static %}
+{% load i18n %}
 {% block title %}DevJournal | Portfolio{% endblock %}
 
 {% block content %}
     <section class='hero' id='hero'>
         <div class='hero-content'>
-            <h1 class='hero-title'>Welcome to My Portfolio</h1>
-            <p class='hero-subtitle'>Discover my projects, skills, and experience 
-                in software development.</p>
-            <a class="hero-btn" href="#hero-about">More about me ⬇</a>
+            <h1 class='hero-title'>{% trans "Welcome to My Portfolio" %}</h1>
+            <p class='hero-subtitle'>{% trans "Discover my projects, skills, and experience in software development." %}</p>
+            <a class="hero-btn" href="#hero-about">{% trans "More about me ⬇" %}</a>
         </div>
     </section>
     <section class='hero-about' id='hero-about'>
         <div class='hero-content'>
-            <h1 class='hero-title'>About Me</h1>
+            <h1 class='hero-title'>{% trans "About Me" %}</h1>
         </div>
     </section>
     <section class="about-me">
         <div class="about-content">
             <img class="profile-image" src="{% static 'img/profile.svg' %}" alt="Profile Image">
             <div class="about-text">
-                <p>I'm a beginner back-end developer with some experience building 
+                <p>{% blocktrans %}I'm a beginner back-end developer with some experience building 
                     web applications, APIs, and more. I enjoy learning new technologies 
                     and applying them to real-world problems. Below you can find some 
-                    of my real-world commercial and pet projects.
+                    of my real-world commercial and pet projects.{% endblocktrans %} 
                 </p>
             </div>
         </div>
         <div class="stack-content">
-            <h2>Tech Stack</h2>
+            <h2>{% trans "Tech Stack" %}</h2>
             <div class="stack-icons">
                 <div class="stack-item">
                     <img src="{% static 'img/python.svg' %}" alt="Python" class="stack-icon">
@@ -59,9 +59,8 @@
     </section>
     <section class="hero-projects" id="hero-projects">
         <div class="hero-content">
-            <h1 class="hero-title">My Projects</h1>
-            <p class="hero-subtitle">Explore my latest work and discover what 
-                I've built</p>
+            <h1 class="hero-title">{% trans "My Projects" %}</h1>
+            <p class="hero-subtitle">{% trans "Explore my latest work and discover what I've built" %}</p>
         </div>
     </section>
     <section id="projects" class="projects-section">    
@@ -81,12 +80,12 @@
                             {% if project.url %}
                                 <a href="{{ project.url }}" target="_blank" 
                                 class="project-btn project-btn-primary">
-                                    Visit Project
+                                    {% trans "Visit Project" %}
                                 </a>
                             {% endif %}
                             <a href="{% url 'projects:project_detail' project.slug %}" 
                             class="project-btn project-btn-secondary">
-                                Learn More
+                                {% trans "Learn More" %}
                             </a>
                         </div>
                     </div>
@@ -98,16 +97,16 @@
         <div class="project-item contact-card">
             <div class="contact-header">
                 <div>
-                    <h2>Contact Me</h2>
-                    <p>If you have any questions or want to work together, feel free to reach out.</p>
+                    <h2>{% trans "Contact Me" %}</h2>
+                    <p>{% trans "If you have any questions or want to work together, feel free to reach out." %}</p>
                 </div>
             </div>
 
             {% if success %}
-                <div class="success-message">Your message has been sent successfully.</div>
+                <div class="success-message">{% trans "Your message has been sent successfully." %}</div>
             {% endif %}
             {% if rate_limited %}
-                <div class="error-message">Too many requests. Please try again later.</div>
+                <div class="error-message">{% trans "Too many requests. Please try again later." %}</div>
             {% endif %}
 
             <form method="post" class="contact-form">
@@ -115,29 +114,29 @@
                 {% render_honeypot_field %}
                 <div class="form-grid">
                     <label class="form-field">
-                        <span>Your Name</span>
+                        <span>{% trans "Your Name" %}</span>
                         <input type="text" name="name" class="contact-input" 
-                        placeholder="Enter your name" required>
+                        placeholder="{% trans "Enter your name" %}" required>
                     </label>
                     <label class="form-field">
-                        <span>Your Email</span>
+                        <span>{% trans "Your Email" %}</span>
                         <input type="email" name="email" class="contact-input" 
-                        placeholder="Enter your email" required>
+                        placeholder="{% trans "Enter your email" %}" required>
                     </label>
                 </div>
                 <label class="form-field">
-                    <span>Your Message</span>
+                    <span>{% trans "Your Message" %}</span>
                     <textarea 
                         name="message" 
                         class="contact-textarea" 
-                        placeholder="Write your message" 
+                        placeholder="{% trans "Write your message" %}" 
                         minlength="10" 
                         required>{{ form.message.value|default_if_none:'' }}</textarea>
                     {% if form.message.errors %}
                        <small>{{ form.message.errors|striptags }}</small>
                     {% endif %}
                 </label>
-                <button type="submit" class="contact-btn">Send Message</button>
+                <button type="submit" class="contact-btn">{% trans "Send Message" %}</button>
             </form>
         </div>
     </section>

@@ -5,20 +5,22 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{% block title %}{% endblock %}</title>
     {% load static %}
+    {% load i18n %}
     <link rel="icon" type="image/svg+xml" href="{% static 'favicon.svg' %}">
     <link rel="stylesheet" href="{% static 'css/style.css' %}">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/glightbox/dist/css/glightbox.min.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@400;600;700&display=swap">
 </head>
 <body class="body">
     <header class="header">
         <nav class="navbar">
             <div class="nav-container">
-                <div class="logo"><a href="/">DevJournal</a></div>
+                <div class="logo"><a href="/">{% trans "DevJournal" %}</a></div>
                 <ul class="nav-links">
-                    <li><a href="{% url 'projects:index' %}#hero" class="nav-link">Home</a></li>
-                    <li><a href="{% url 'projects:index' %}#hero-about" class="nav-link">About</a></li>
-                    <li><a href="{% url 'projects:index' %}#hero-projects" class="nav-link">Projects</a></li>
-                    <li><a href="{% url 'projects:index' %}#contact" class="nav-link">Contact</a></li>
+                    <li><a href="{% url 'projects:index' %}#hero" class="nav-link">{% trans "Home" %}</a></li>
+                    <li><a href="{% url 'projects:index' %}#hero-about" class="nav-link">{% trans "About" %}</a></li>
+                    <li><a href="{% url 'projects:index' %}#hero-projects" class="nav-link">{% trans "Projects" %}</a></li>
+                    <li><a href="{% url 'projects:index' %}#contact" class="nav-link">{% trans "Contact" %}</a></li>
                 </ul>
             </div>
         </nav>
@@ -36,8 +38,15 @@
         <a href="https://www.linkedin.com/in/konstantin-kocherha/" target="_blank" rel="noopener noreferrer">
             <img src="{% static 'img/linkedin.svg' %}" alt="LinkedIn" class="footer-icons">
         </a>
-        <p>&copy; 2026 DevJournal. All rights reserved.</p>
-       
+    {% trans "© 2026 DevJournal. All rights reserved." %}
     </footer>
+    <script src="https://cdn.jsdelivr.net/npm/glightbox/dist/js/glightbox.min.js"></script>
+    <script>
+        const lightbox = GLightbox({
+            selector: '.glightbox',
+            touchNavigation: true,
+            loop: true
+        });
+    </script>
 </body>
 </html>

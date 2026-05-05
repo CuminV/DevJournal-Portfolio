@@ -1,0 +1,185 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-05-05 10:39+0300\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=4; plural=(n % 1 == 0 && n % 10 == 1 && n % 100 != "
+"11 ? 0 : n % 1 == 0 && n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % "
+"100 > 14) ? 1 : n % 1 == 0 && (n % 10 ==0 || (n % 10 >=5 && n % 10 <=9) || "
+"(n % 100 >=11 && n % 100 <=14 )) ? 2: 3);\n"
+
+#: .\projects\forms.py:5 .\projects\templates\projects\index.html:117
+msgid "Your Name"
+msgstr "Ваше ім'я"
+
+#: .\projects\forms.py:6 .\projects\templates\projects\index.html:122
+msgid "Your Email"
+msgstr "Ваша електронна пошта"
+
+#: .\projects\forms.py:8 .\projects\templates\projects\index.html:128
+msgid "Your Message"
+msgstr "Ваше повідомлення"
+
+#: .\projects\models.py:31
+msgid "Project"
+msgstr "Проект"
+
+#: .\projects\models.py:32 .\projects\templates\projects\base.html:22
+msgid "Projects"
+msgstr "Проекти"
+
+#: .\projects\templates\projects\base.html:18
+msgid "DevJournal"
+msgstr "DevJournal"
+
+#: .\projects\templates\projects\base.html:20
+msgid "Home"
+msgstr "Домашня сторінка"
+
+#: .\projects\templates\projects\base.html:21
+msgid "About"
+msgstr "Про мене"
+
+#: .\projects\templates\projects\base.html:23
+msgid "Contact"
+msgstr "Контакти"
+
+#: .\projects\templates\projects\base.html:41
+msgid "© 2026 DevJournal. All rights reserved."
+msgstr "© 2026 DevJournal. Всі права захищені."
+
+#: .\projects\templates\projects\index.html:10
+msgid "Welcome to My Portfolio"
+msgstr "Ласкаво просимо до мого портфоліо"
+
+#: .\projects\templates\projects\index.html:11
+msgid "Discover my projects, skills, and experience in software development."
+msgstr ""
+"Ознайомтеся з моїми проектами, навичками та досвідом у сфері програмування."
+
+#: .\projects\templates\projects\index.html:12
+msgid "More about me ⬇"
+msgstr "Більше про мене ⬇"
+
+#: .\projects\templates\projects\index.html:17
+msgid "About Me"
+msgstr "Про мене"
+
+#: .\projects\templates\projects\index.html:24
+msgid ""
+"I'm a beginner back-end developer with some experience building \n"
+"                    web applications, APIs, and more. I enjoy learning new "
+"technologies \n"
+"                    and applying them to real-world problems. Below you can "
+"find some \n"
+"                    of my real-world commercial and pet projects."
+msgstr "Я початківець back-end розробник з деяким досвідом створення \n"
+"веб-додатків, API та іншого. Мені подобається вивчати нові технології \n"
+"і застосовувати їх до реальних проблем. Нижче ви можете знайти деякі \n"
+"мої реальні комерційні та пет-проекти."
+
+#: .\projects\templates\projects\index.html:32
+#: .\projects\templates\projects\project_detail.html:41
+msgid "Tech Stack"
+msgstr "Технології"
+
+#: .\projects\templates\projects\index.html:62
+msgid "My Projects"
+msgstr "Мої проекти"
+
+#: .\projects\templates\projects\index.html:63
+msgid "Explore my latest work and discover what I've built"
+msgstr "Ознайомтеся з моєю останньою роботою та дізнайтесь, що я створив"
+
+#: .\projects\templates\projects\index.html:83
+#: .\projects\templates\projects\project_detail.html:24
+msgid "Visit Project"
+msgstr "Відвідати проект"
+
+#: .\projects\templates\projects\index.html:88
+msgid "Learn More"
+msgstr "Дізнатися більше"
+
+#: .\projects\templates\projects\index.html:100
+msgid "Contact Me"
+msgstr "Зв'язатися зі мною"
+
+#: .\projects\templates\projects\index.html:101
+msgid ""
+"If you have any questions or want to work together, feel free to reach out."
+msgstr ""
+"Якщо у вас є питання або ви хочете співпрацювати, не соромтеся зв'язатися зі "
+"мною."
+
+#: .\projects\templates\projects\index.html:106
+msgid "Your message has been sent successfully."
+msgstr "Ваше повідомлення було успішно відправлено."
+
+#: .\projects\templates\projects\index.html:109
+msgid "Too many requests. Please try again later."
+msgstr "Занадто багато запитів. Будь ласка, спробуйте пізніше."
+
+#: .\projects\templates\projects\index.html:119
+msgid "Enter your name"
+msgstr "Введіть ваше ім'я"
+
+#: .\projects\templates\projects\index.html:124
+msgid "Enter your email"
+msgstr "Введіть вашу електронну пошту"
+
+#: .\projects\templates\projects\index.html:132
+msgid "Write your message"
+msgstr "Напишіть ваше повідомлення"
+
+#: .\projects\templates\projects\index.html:139
+msgid "Send Message"
+msgstr "Відправити повідомлення"
+
+#: .\projects\templates\projects\project_detail.html:11
+msgid "← Back to projects"
+msgstr "Назад до проектів"
+
+#: .\projects\templates\projects\project_detail.html:14
+msgid "Project Case Study"
+msgstr "Проект - кейс"
+
+#: .\projects\templates\projects\project_detail.html:28
+msgid "Discuss Work"
+msgstr "Обговорити роботу"
+
+#: .\projects\templates\projects\project_detail.html:61
+msgid "Project Target"
+msgstr "Ціль проекту"
+
+#: .\projects\templates\projects\project_detail.html:69
+msgid "Main Functionality"
+msgstr "Основна функціональність"
+
+#: .\projects\templates\projects\project_detail.html:77
+msgid "Architecture"
+msgstr "Архітектура"
+
+#: .\projects\templates\projects\project_detail.html:85
+msgid "Screenshots"
+msgstr "Знімки екрана"
+
+#: .\projects\templates\projects\project_detail.html:86
+msgid "Project Gallery"
+msgstr "Галерея проектів"
+
+#: .\projects\templates\projects\project_detail.html:105
+msgid "No project images available yet."
+msgstr "Зображень проекту ще немає."

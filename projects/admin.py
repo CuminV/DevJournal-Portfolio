@@ -5,6 +5,7 @@ from .models import Project, Technology, ProjectImage
 class ProjectAdmin(admin.ModelAdmin):
     list_display = ['title', 'created_at', 'updated_at']
     prepopulated_fields = {'slug': ('title',)}
+    filter_horizontal = ['technologies']
 
 @admin.register(Technology)
 class TechnologyAdmin(admin.ModelAdmin):

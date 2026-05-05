@@ -1,11 +1,12 @@
 from django.db import models
+from django.utils.translation import gettext as _
 
 class Technology(models.Model):
     name = models.CharField(max_length=50)
     slug = models.SlugField(max_length=50, unique=True, blank=True)
     
     def __str__(self):
-        return self.name
+        return _(self.name)
 
 class Project(models.Model):
     title = models.CharField(max_length=100)
@@ -27,11 +28,11 @@ class Project(models.Model):
     
     class Meta:
         ordering = ['-created_at']
-        verbose_name = 'Project'
-        verbose_name_plural = 'Projects'
+        verbose_name = _('Project')
+        verbose_name_plural = _('Projects')
         
     def __str__(self):
-        return self.title
+        return _(self.title)
     
     
 class ProjectImage(models.Model):
@@ -39,5 +40,5 @@ class ProjectImage(models.Model):
     image = models.ImageField(upload_to='project/gallery/')
         
     def __str__(self):
-        return f"{self.project.title} image #{self.id}"
+        return _(f"{self.project.title} image #{self.id}")
 
