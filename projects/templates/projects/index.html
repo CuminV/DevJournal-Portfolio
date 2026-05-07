@@ -22,7 +22,7 @@
             <img class="profile-image" src="{% static 'img/profile.svg' %}" alt="Profile Image">
             <div class="about-text">
                 <p>{% blocktrans %}I'm a beginner back-end developer with some experience building 
-                    web applications, APIs, and more. I enjoy learning new technologies 
+                    web applications, APIs, and databases. I enjoy learning new technologies 
                     and applying them to real-world problems. Below you can find some 
                     of my real-world commercial and pet projects.{% endblocktrans %} 
                 </p>
@@ -54,6 +54,7 @@
                 <div class="stack-item">
                     <img src="{% static 'img/redis.svg' %}" alt="Redis" class="stack-icon">
                     <span>Redis</span>
+                </div>
             </div>
         </div>
     </section>
@@ -79,7 +80,8 @@
                         <div class="project-links">
                             {% if project.url %}
                                 <a href="{{ project.url }}" target="_blank" 
-                                class="project-btn project-btn-primary">
+                                    rel="noopener noreferrer"
+                                    class="project-btn project-btn-primary">
                                     {% trans "Visit Project" %}
                                 </a>
                             {% endif %}

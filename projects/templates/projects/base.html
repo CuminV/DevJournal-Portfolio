@@ -1,12 +1,14 @@
+{% load static %}
+{% load i18n %}
+{% get_current_language as LANGUAGE_CODE %}
 <!DOCTYPE html>
-<html lang="en">
+<html lang="{{ LANGUAGE_CODE|default:'en' }}">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{% block title %}{% endblock %}</title>
-    {% load static %}
-    {% load i18n %}
     <link rel="icon" type="image/svg+xml" href="{% static 'favicon.svg' %}">
+    
     <link rel="stylesheet" href="{% static 'css/style.css' %}">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/glightbox/dist/css/glightbox.min.css">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@400;600;700&display=swap">
@@ -16,30 +18,34 @@
         <nav class="navbar">
             <div class="nav-container">
                 <div class="logo"><a href="/">{% trans "DevJournal" %}</a></div>
-                <ul class="nav-links">
+                <button class="nav-toggle" type="button" aria-label="{% trans 'Toggle navigation menu' %}" aria-expanded="false" aria-controls="primary-navigation">
+                    <span class="nav-toggle-line"></span>
+                    <span class="nav-toggle-line"></span>
+                    <span class="nav-toggle-line"></span>
+                </button>
+                <ul class="nav-links" id="primary-navigation">
                     <li><a href="{% url 'projects:index' %}#hero" class="nav-link">{% trans "Home" %}</a></li>
                     <li><a href="{% url 'projects:index' %}#hero-about" class="nav-link">{% trans "About" %}</a></li>
                     <li><a href="{% url 'projects:index' %}#hero-projects" class="nav-link">{% trans "Projects" %}</a></li>
                     <li><a href="{% url 'projects:index' %}#contact" class="nav-link">{% trans "Contact" %}</a></li>
-                    <div class='locale-switcher'>
-                        <form action="{% url 'set_language' %}" method="post" style="display:inline;">
+                    <li class="locale-switcher" aria-label="{% trans 'Language switcher' %}">
+                        <form action="{% url 'set_language' %}" method="post" class="locale-form">
                             {% csrf_token %}
                             <input type="hidden" name="language" value="en">
-                            <input type="hidden" name="next" value="{{ request.path }}">
-                            <button type="submit" class="nav-link" style="background:none;border:none;padding:0;cursor:pointer;">
+                            <input type="hidden" name="next" value="{{ request.path }}" class="locale-next">
+                            <button type="submit" class="locale-button{% if LANGUAGE_CODE == 'en' %} is-active{% endif %}" aria-label="{% trans 'Switch to English' %}">
                                 EN
                             </button>
                         </form>
-                        <span class="divider">|</span>
-                        <form action="{% url 'set_language' %}" method="post" style="display:inline;">
+                        <form action="{% url 'set_language' %}" method="post" class="locale-form">
                             {% csrf_token %}
                             <input type="hidden" name="language" value="uk">
-                            <input type="hidden" name="next" value="{{ request.path }}">
-                            <button type="submit" class="nav-link" style="background:none;border:none;padding:0;cursor:pointer;">
+                            <input type="hidden" name="next" value="{{ request.path }}" class="locale-next">
+                            <button type="submit" class="locale-button{% if LANGUAGE_CODE == 'uk' %} is-active{% endif %}" aria-label="{% trans 'Switch to Ukrainian' %}">
                                 UK
                             </button>
                         </form>
-                    </div>
+                    </li>
                 </ul>
             </div>
         </nav>
@@ -65,6 +71,58 @@
             selector: '.glightbox',
             touchNavigation: true,
             loop: true
+        });
+
+        const navToggle = document.querySelector('.nav-toggle');
+        const navLinks = document.querySelector('.nav-links');
+
+        const closeNavigation = () => {
+            navLinks?.classList.remove('is-open');
+            navToggle?.setAttribute('aria-expanded', 'false');
+        };
+
+        navToggle?.addEventListener('click', () => {
+            const isOpen = navLinks?.classList.toggle('is-open');
+            navToggle.setAttribute('aria-expanded', String(Boolean(isOpen)));
+        });
+
+        document.addEventListener('click', (event) => {
+            const isNavigationClick = navLinks?.contains(event.target) || navToggle?.contains(event.target);
+
+            if (!isNavigationClick) {
+                closeNavigation();
+            }
+        });
+
+        navLinks?.querySelectorAll('a').forEach((link) => {
+            link.addEventListener('click', closeNavigation);
+        });
+
+        document.querySelectorAll('.locale-form').forEach((form) => {
+            form.addEventListener('submit', () => {
+                const nextInput = form.querySelector('.locale-next');
+
+                if (nextInput) {
+                    nextInput.value = `${window.location.pathname}${window.location.search}${window.location.hash}`;
+                }
+
+                sessionStorage.setItem('devjournal-scroll-y', String(window.scrollY));
+            });
+        });
+
+        const savedScrollY = sessionStorage.getItem('devjournal-scroll-y');
+
+        if (savedScrollY !== null) {
+            sessionStorage.removeItem('devjournal-scroll-y');
+            window.requestAnimationFrame(() => {
+                window.scrollTo(0, Number(savedScrollY));
+            });
+        }
+
+        document.addEventListener('keydown', (event) => {
+            if (event.key === 'Escape') {
+                closeNavigation();
+            }
         });
     </script>
 </body>

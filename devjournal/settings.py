@@ -59,6 +59,7 @@ INSTALLED_APPS = [
     
     #Other apps
     'honeypot',
+    'modeltranslation',
     
     #Django apps
     'django.contrib.admin',
@@ -176,10 +177,6 @@ CACHES = {
 
 
 #Locale settings
-USE_I18N = True
-USE_L10N = True
-USE_TZ = True
-
 LANGUAGES = [
     ('en', 'English'),
     ('uk', 'Ukrainian'),
@@ -188,3 +185,6 @@ LANGUAGES = [
 LOCALE_PATHS = [
     os.path.join(BASE_DIR, 'locale'),
 ]
+
+#Modeltranslation settings
+MODELTRANSLATION_FALLBACK_LANGUAGES = ('en',)

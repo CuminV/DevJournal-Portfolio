@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-05-05 21:16+0300\n"
+"POT-Creation-Date: 2026-05-07 08:44+0300\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -21,15 +21,15 @@ msgstr ""
 "100 > 14) ? 1 : n % 1 == 0 && (n % 10 ==0 || (n % 10 >=5 && n % 10 <=9) || "
 "(n % 100 >=11 && n % 100 <=14 )) ? 2: 3);\n"
 
-#: .\projects\forms.py:5 .\projects\templates\projects\index.html:117
+#: .\projects\forms.py:5 .\projects\templates\projects\index.html:119
 msgid "Your Name"
 msgstr "Ваше ім'я"
 
-#: .\projects\forms.py:6 .\projects\templates\projects\index.html:122
+#: .\projects\forms.py:6 .\projects\templates\projects\index.html:124
 msgid "Your Email"
 msgstr "Ваша електронна пошта"
 
-#: .\projects\forms.py:8 .\projects\templates\projects\index.html:128
+#: .\projects\forms.py:8 .\projects\templates\projects\index.html:130
 msgid "Your Message"
 msgstr "Ваше повідомлення"
 
@@ -37,33 +37,49 @@ msgstr "Ваше повідомлення"
 msgid "Project"
 msgstr "Проект"
 
-#: .\projects\models.py:33 .\projects\templates\projects\base.html:22
+#: .\projects\models.py:33 .\projects\templates\projects\base.html:29
 msgid "Projects"
 msgstr "Проекти"
 
-#: .\projects\templates\projects\base.html:18
+#: .\projects\templates\projects\base.html:20
 msgid "DevJournal"
 msgstr "DevJournal"
 
-#: .\projects\templates\projects\base.html:20
+#: .\projects\templates\projects\base.html:21
+msgid "Toggle navigation menu"
+msgstr ""
+
+#: .\projects\templates\projects\base.html:27
 msgid "Home"
 msgstr "Домашня сторінка"
 
-#: .\projects\templates\projects\base.html:21
+#: .\projects\templates\projects\base.html:28
 msgid "About"
 msgstr "Про мене"
 
-#: .\projects\templates\projects\base.html:23
+#: .\projects\templates\projects\base.html:30
 msgid "Contact"
 msgstr "Контакти"
 
-#: .\projects\templates\projects\base.html:60
+#: .\projects\templates\projects\base.html:31
+msgid "Language switcher"
+msgstr ""
+
+#: .\projects\templates\projects\base.html:36
+msgid "Switch to English"
+msgstr ""
+
+#: .\projects\templates\projects\base.html:44
+msgid "Switch to Ukrainian"
+msgstr ""
+
+#: .\projects\templates\projects\base.html:66
 msgid "© 2026 DevJournal. All rights reserved."
 msgstr "© 2026 DevJournal. Всі права захищені."
 
 #: .\projects\templates\projects\index.html:10
 msgid "Welcome to My Portfolio"
-msgstr "Ласкаво просимо до мого портфоліо"
+msgstr "Ласкаво прошу до мого портфоліо"
 
 #: .\projects\templates\projects\index.html:11
 msgid "Discover my projects, skills, and experience in software development."
@@ -81,71 +97,71 @@ msgstr "Про мене"
 #: .\projects\templates\projects\index.html:24
 msgid ""
 "I'm a beginner back-end developer with some experience building \n"
-"                    web applications, APIs, and more. I enjoy learning new "
-"technologies \n"
+"                    web applications, APIs, and databases. I enjoy learning "
+"new technologies \n"
 "                    and applying them to real-world problems. Below you can "
 "find some \n"
 "                    of my real-world commercial and pet projects."
 msgstr ""
 "Я початківець back-end розробник з деяким досвідом створення \n"
-"веб-додатків, API та іншого. Мені подобається вивчати нові технології \n"
+"веб-додатків, API та баз данних. Мені подобається вивчати нові технології \n"
 "і застосовувати їх до реальних проблем. Нижче ви можете знайти деякі \n"
 "мої реальні комерційні та пет-проекти."
 
 #: .\projects\templates\projects\index.html:32
-#: .\projects\templates\projects\project_detail.html:46
+#: .\projects\templates\projects\project_detail.html:48
 msgid "Tech Stack"
 msgstr "Технології"
 
-#: .\projects\templates\projects\index.html:62
+#: .\projects\templates\projects\index.html:63
 msgid "My Projects"
 msgstr "Мої проекти"
 
-#: .\projects\templates\projects\index.html:63
+#: .\projects\templates\projects\index.html:64
 msgid "Explore my latest work and discover what I've built"
-msgstr "Ознайомтеся з моєю останньою роботою та дізнайтесь, що я створив"
+msgstr "Ознайомтеся з моїми останніми роботами та дізнайтесь, що я створив"
 
-#: .\projects\templates\projects\index.html:83
+#: .\projects\templates\projects\index.html:85
 #: .\projects\templates\projects\project_detail.html:24
 msgid "Visit Project"
 msgstr "Відвідати проект"
 
-#: .\projects\templates\projects\index.html:88
+#: .\projects\templates\projects\index.html:90
 msgid "Learn More"
 msgstr "Дізнатися більше"
 
-#: .\projects\templates\projects\index.html:100
+#: .\projects\templates\projects\index.html:102
 msgid "Contact Me"
 msgstr "Зв'язатися зі мною"
 
-#: .\projects\templates\projects\index.html:101
+#: .\projects\templates\projects\index.html:103
 msgid ""
 "If you have any questions or want to work together, feel free to reach out."
 msgstr ""
 "Якщо у вас є питання або ви хочете співпрацювати, не соромтеся зв'язатися зі "
 "мною."
 
-#: .\projects\templates\projects\index.html:106
+#: .\projects\templates\projects\index.html:108
 msgid "Your message has been sent successfully."
 msgstr "Ваше повідомлення було успішно відправлено."
 
-#: .\projects\templates\projects\index.html:109
+#: .\projects\templates\projects\index.html:111
 msgid "Too many requests. Please try again later."
 msgstr "Занадто багато запитів. Будь ласка, спробуйте пізніше."
 
-#: .\projects\templates\projects\index.html:119
+#: .\projects\templates\projects\index.html:121
 msgid "Enter your name"
 msgstr "Введіть ваше ім'я"
 
-#: .\projects\templates\projects\index.html:124
+#: .\projects\templates\projects\index.html:126
 msgid "Enter your email"
 msgstr "Введіть вашу електронну пошту"
 
-#: .\projects\templates\projects\index.html:132
+#: .\projects\templates\projects\index.html:134
 msgid "Write your message"
 msgstr "Напишіть ваше повідомлення"
 
-#: .\projects\templates\projects\index.html:139
+#: .\projects\templates\projects\index.html:141
 msgid "Send Message"
 msgstr "Відправити повідомлення"
 
@@ -157,34 +173,34 @@ msgstr "← Назад до проектів"
 msgid "Project Case Study"
 msgstr "Проект - кейс"
 
-#: .\projects\templates\projects\project_detail.html:28
-msgid "Discuss Work"
-msgstr "Обговорити роботу"
-
-#: .\projects\templates\projects\project_detail.html:32
+#: .\projects\templates\projects\project_detail.html:30
 msgid "View Code"
 msgstr "Переглянути код"
 
-#: .\projects\templates\projects\project_detail.html:66
+#: .\projects\templates\projects\project_detail.html:34
+msgid "Discuss Work"
+msgstr "Обговорити роботу"
+
+#: .\projects\templates\projects\project_detail.html:68
 msgid "Project Target"
 msgstr "Ціль проекту"
 
-#: .\projects\templates\projects\project_detail.html:74
+#: .\projects\templates\projects\project_detail.html:76
 msgid "Main Functionality"
 msgstr "Основна функціональність"
 
-#: .\projects\templates\projects\project_detail.html:82
+#: .\projects\templates\projects\project_detail.html:84
 msgid "Architecture"
 msgstr "Архітектура"
 
-#: .\projects\templates\projects\project_detail.html:90
+#: .\projects\templates\projects\project_detail.html:92
 msgid "Screenshots"
 msgstr "Знімки екрана"
 
-#: .\projects\templates\projects\project_detail.html:91
+#: .\projects\templates\projects\project_detail.html:93
 msgid "Project Gallery"
 msgstr "Галерея проектів"
 
-#: .\projects\templates\projects\project_detail.html:110
+#: .\projects\templates\projects\project_detail.html:112
 msgid "No project images available yet."
 msgstr "Зображень проекту ще немає."
