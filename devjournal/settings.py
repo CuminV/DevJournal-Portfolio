@@ -19,6 +19,7 @@ import environ
 env = environ.Env(
     DEBUG=(bool, False),
     EMAIL_PORT=(int, 587),
+    DB_PORT=(int, 5432),
     SECURE_SSL_REDIRECT=(bool, False),
     SESSION_COOKIE_SECURE=(bool, False),
     CSRF_COOKIE_SECURE=(bool, False),
@@ -54,12 +55,12 @@ SECURE_HSTS_PRELOAD = env.bool('SECURE_HSTS_PRELOAD', default=False)
 # Application definition
 
 INSTALLED_APPS = [
-    #My apps
-    'projects',
-    
-    #Other apps
+     #Other apps
     'honeypot',
     'modeltranslation',
+    
+    #My apps
+    'projects',
     
     #Django apps
     'django.contrib.admin',
@@ -106,8 +107,12 @@ WSGI_APPLICATION = 'devjournal.wsgi.application'
 
 DATABASES = {
     'default': {
-        'ENGINE': 'django.db.backends.sqlite3',
-        'NAME': BASE_DIR / 'db.sqlite3',
+        'ENGINE': env('DB_ENGINE', default='django.db.backends.postgresql'),
+        'NAME': env('DB_NAME'),
+        'USER': env('DB_USER'),
+        'PASSWORD': env('DB_PASSWORD'),
+        'HOST': env('DB_HOST', default='localhost'),
+        'PORT': env('DB_PORT'),
     }
 }
 
