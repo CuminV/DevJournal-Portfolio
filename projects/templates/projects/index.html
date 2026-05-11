@@ -31,30 +31,14 @@
         <div class="stack-content">
             <h2>{% trans "Tech Stack" %}</h2>
             <div class="stack-icons">
-                <div class="stack-item">
-                    <img src="{% static 'img/python.svg' %}" alt="Python" class="stack-icon">
-                    <span>Python</span>
+                {% for technology in technologies %}
+                   <div class="stack-item">
+                    <img src="{% static 'img/' %}{{ technology.slug }}.svg"
+                    alt="{{ technology.name }}"
+                    class="stack-icon">
+                    <span class="stack-name">{{ technology.name }}</span>
                 </div>
-                <div class="stack-item">
-                    <img src="{% static 'img/django.svg' %}" alt="Django" class="stack-icon">
-                    <span>Django</span>
-                </div>
-                <div class="stack-item">
-                    <img src="{% static 'img/postgresql.svg' %}" alt="PostgreSQL" class="stack-icon">
-                    <span>PostgreSQL</span>
-                </div>
-                <div class="stack-item">
-                    <img src="{% static 'img/git.svg' %}" alt="Git" class="stack-icon">
-                    <span>Git</span>
-                </div>
-                <div class="stack-item">
-                    <img src="{% static 'img/docker.svg' %}" alt="Docker" class="stack-icon">
-                    <span>Docker</span>
-                </div>
-                <div class="stack-item">
-                    <img src="{% static 'img/redis.svg' %}" alt="Redis" class="stack-icon">
-                    <span>Redis</span>
-                </div>
+                {% endfor %}
             </div>
         </div>
     </section>
@@ -64,33 +48,45 @@
             <p class="hero-subtitle">{% trans "Explore my latest work and discover what I've built" %}</p>
         </div>
     </section>
-    <section id="projects" class="projects-section">    
+    <section id="projects" class="projects-section{% if not projects %} projects-section-empty{% endif %}">    
         <div class="project">
             {% for project in projects %}
-                <div class="project-item">
-                    {% if project.image %}
-                        <img class="project-image" src="{{ project.image.url }}" 
-                        alt="{{ project.title }}">
-                    {% endif %}
-                    
-                    <div class="project-info">
-                        <h2>{{ project.title }}</h2>
-                        <p>{{ project.short_description }}</p>
+                    <div class="project-item">
+                        {% if project.image %}
+                            <img class="project-image" src="{{ project.image.url }}" 
+                            alt="{{ project.title }}">
+                        {% endif %}
                         
-                        <div class="project-links">
-                            {% if project.url %}
-                                <a href="{{ project.url }}" target="_blank" 
-                                    rel="noopener noreferrer"
-                                    class="project-btn project-btn-primary">
-                                    {% trans "Visit Project" %}
+                        <div class="project-info">
+                            <h2>{{ project.title }}</h2>
+                            <p>{{ project.short_description }}</p>
+                            
+                            <div class="project-links">
+                                {% if project.url %}
+                                    <a href="{{ project.url }}" target="_blank" 
+                                        rel="noopener noreferrer"
+                                        class="project-btn project-btn-primary">
+                                        {% trans "Visit Project" %}
+                                    </a>
+                                {% endif %}
+                                <a href="{% url 'projects:project_detail' project.slug %}" 
+                                class="project-btn project-btn-secondary">
+                                    {% trans "Learn More" %}
                                 </a>
-                            {% endif %}
-                            <a href="{% url 'projects:project_detail' project.slug %}" 
-                            class="project-btn project-btn-secondary">
-                                {% trans "Learn More" %}
-                            </a>
+                            </div>
                         </div>
                     </div>
+            {% empty %}
+                <div class="projects-empty">
+                    <h2>{% trans "Oops..." %}</h2>
+                    <div class="projects-empty-visual">
+                        <img
+                            src="{% static 'img/projects-empty.svg' %}"
+                            alt="{% trans 'No projects available at the moment.' %}"
+                        >
+                    </div>
+                    <p class="projects-empty-title">{% trans "There are no projects right now." %}</p>
+                    <p>{% trans "I'm preparing new case studies." %}</p>
                 </div>
             {% endfor %}
         </div>

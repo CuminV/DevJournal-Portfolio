@@ -4,14 +4,15 @@ from django.utils.translation import gettext as _
 class Technology(models.Model):
     name = models.CharField(max_length=50)
     slug = models.SlugField(max_length=50, unique=True, blank=True)
-    
+    visible = models.BooleanField(default=True)
     def __str__(self):
         return _(self.name)
 
 class Project(models.Model):
     title = models.CharField(max_length=100)
     slug = models.SlugField(max_length=100, unique=True)
-    
+    visible = models.BooleanField(default=True)
+
     short_description = models.TextField(blank=True)
     
     created_at = models.DateTimeField(auto_now_add=True)

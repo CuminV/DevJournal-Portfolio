@@ -1,5 +1,5 @@
 from django.shortcuts import render, redirect
-from .models import Project
+from .models import Project, Technology
 from django.http import HttpRequest, HttpResponse
 from django.shortcuts import get_object_or_404
 from django.core.mail import EmailMessage
@@ -12,7 +12,8 @@ from django_ratelimit.decorators import ratelimit
 @ratelimit(key='ip', rate='1/h', method='POST', block=False)
 @check_honeypot
 def project_list(request: HttpRequest):
-    projects = Project.objects.all()
+    projects = Project.objects.filter(visible=True)
+    technologies = Technology.objects.filter(visible=True)
     success = False
     rate_limited = False
 
@@ -44,6 +45,7 @@ def project_list(request: HttpRequest):
         form = ContactForm()
     return render(request, 'projects/index.html', {
         'projects': projects,
+        'technologies': technologies,
         'form': form,
         'success': success,
         'rate_limited': rate_limited,

@@ -1,0 +1,44 @@
+<svg width="220" height="220" viewBox="0 0 220 220" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc">
+  <title id="title">Empty projects illustration</title>
+  <desc id="desc">A soft futuristic character holding an empty project card.</desc>
+  <defs>
+    <radialGradient id="halo" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(82 62) rotate(45) scale(130)">
+      <stop stop-color="#7DB6FF"/>
+      <stop offset="0.62" stop-color="#9B5FFF"/>
+      <stop offset="1" stop-color="#3D5FA8"/>
+    </radialGradient>
+    <linearGradient id="body" x1="61" y1="53" x2="161" y2="171" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F5F7FF"/>
+      <stop offset="1" stop-color="#CBD5E0"/>
+    </linearGradient>
+    <linearGradient id="card" x1="74" y1="101" x2="151" y2="151" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#111827"/>
+      <stop offset="1" stop-color="#1E293B"/>
+    </linearGradient>
+    <filter id="shadow" x="30" y="24" width="160" height="174" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feDropShadow dx="0" dy="20" stdDeviation="16" flood-color="#000000" flood-opacity="0.34"/>
+    </filter>
+  </defs>
+
+  <circle cx="110" cy="105" r="82" fill="url(#halo)" opacity="0.95"/>
+  <circle cx="110" cy="105" r="70" fill="#111827" opacity="0.1"/>
+
+  <g filter="url(#shadow)">
+    <path d="M61 94C61 66.386 83.386 44 111 44C138.614 44 161 66.386 161 94V143C161 163.435 144.435 180 124 180H98C77.565 180 61 163.435 61 143V94Z" fill="url(#body)"/>
+    <path d="M76 60L93 39L103 55" stroke="#F5F7FF" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M144 60L127 39L117 55" stroke="#F5F7FF" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <path d="M82 130C82 122.268 88.268 116 96 116H126C133.732 116 140 122.268 140 130V155H82V130Z" fill="url(#card)" stroke="#7DB6FF" stroke-width="4"/>
+    <path d="M96 132H126" stroke="#7DB6FF" stroke-width="5" stroke-linecap="round"/>
+    <path d="M100 145H122" stroke="#9B5FFF" stroke-width="5" stroke-linecap="round"/>
+
+    <circle cx="92" cy="91" r="6" fill="#111827"/>
+    <circle cx="130" cy="91" r="6" fill="#111827"/>
+    <path d="M96 111C100.5 106.5 121.5 106.5 126 111" stroke="#334155" stroke-width="6" stroke-linecap="round"/>
+
+    <path d="M61 128C51 128 44 135.5 44 145C44 154.389 51.611 162 61 162H75V128H61Z" fill="#CBD5E0" stroke="#F5F7FF" stroke-width="5"/>
+    <path d="M159 128C169 128 176 135.5 176 145C176 154.389 168.389 162 159 162H145V128H159Z" fill="#CBD5E0" stroke="#F5F7FF" stroke-width="5"/>
+  </g>
+
+  <ellipse cx="110" cy="190" rx="50" ry="8" fill="#000000" opacity="0.22"/>
+</svg>

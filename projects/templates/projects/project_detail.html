@@ -2,7 +2,7 @@
 
 {% load static %}
 {% load i18n %}
-{% block title %}DevJournal | {{ project.title }}{% endblock %}
+{% block title %}DevJournal | {{ project.slug }}{% endblock %}
 
 {% block content %}
     <section class="project-detail-hero{% if not project.image %} project-detail-hero-solo{% endif %}">
