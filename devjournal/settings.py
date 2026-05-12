@@ -20,6 +20,8 @@ env = environ.Env(
     DEBUG=(bool, False),
     EMAIL_PORT=(int, 587),
     DB_PORT=(int, 5432),
+    CACHE_URL=(str, 'redis://127.0.0.1:6379/1'),
+    CACHE_CLIENT_CLASS=(str, 'django_redis.client.DefaultClient'),
     SECURE_SSL_REDIRECT=(bool, False),
     SESSION_COOKIE_SECURE=(bool, False),
     CSRF_COOKIE_SECURE=(bool, False),
@@ -173,11 +175,13 @@ HONEYPOT_FIELD_NAME = 'contact_hp'
 
 
 #Cache settings
+DEFAULT_CACHE = env.cache('CACHE_URL')
+
+if DEFAULT_CACHE.get('BACKEND') == 'django_redis.cache.RedisCache':
+    DEFAULT_CACHE.setdefault('OPTIONS', {})['CLIENT_CLASS'] = env('CACHE_CLIENT_CLASS')
+
 CACHES = {
-    'default': env.cache_url(
-        'CACHE_URL',
-        default='locmemcache://',
-    )
+    'default': DEFAULT_CACHE,
 }
 
 
