@@ -205,9 +205,19 @@ STORAGES = {
     'staticfiles': {
         'BACKEND': 'whitenoise.storage.CompressedManifestStaticFilesStorage',
         'OPTIONS': {
-            'manifest_strict': False,  
+            'manifest_strict': False, 
         },
     }
 }
 
-STATICFILES_STORAGE = 'whitenoise.storage.CompressedManifestStaticFilesStorage'
+import sys
+from types import ModuleType
+
+class CompatibilitySettings(ModuleType):
+    def __getattr__(self, name):
+        if name == 'STATICFILES_STORAGE':
+            return 'whitenoise.storage.CompressedManifestStaticFilesStorage'
+        return getattr(sys.modules[__name__], name)
+
+
+sys.modules[__name__].__class__ = CompatibilitySettings
