@@ -168,7 +168,10 @@ EMAIL_HOST_PASSWORD = env('EMAIL_HOST_PASSWORD')
 DEFAULT_FROM_EMAIL = env('DEFAULT_FROM_EMAIL', default=EMAIL_HOST_USER)
 MY_EMAIL = env('MY_EMAIL')
 
-
+print("EMAIL_HOST =", os.getenv("EMAIL_HOST"))
+print("EMAIL_PORT =", os.getenv("EMAIL_PORT"))
+print("EMAIL_HOST_USER =", os.getenv("EMAIL_HOST_USER"))
+print("EMAIL_HOST_PASSWORD exists =", bool(os.getenv("EMAIL_HOST_PASSWORD")))
 # Honeypot settings
 HONEYPOT_FIELD_NAME = 'contact_hp'  
 
