@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-05-11 09:26+0300\n"
+"POT-Creation-Date: 2026-05-12 16:35+0300\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -21,15 +21,15 @@ msgstr ""
 "100 > 14) ? 1 : n % 1 == 0 && (n % 10 ==0 || (n % 10 >=5 && n % 10 <=9) || "
 "(n % 100 >=11 && n % 100 <=14 )) ? 2: 3);\n"
 
-#: .\projects\forms.py:5 .\projects\templates\projects\index.html:115
+#: .\projects\forms.py:5 .\projects\templates\projects\index.html:118
 msgid "Your Name"
 msgstr "Ваше ім'я"
 
-#: .\projects\forms.py:6 .\projects\templates\projects\index.html:120
+#: .\projects\forms.py:6 .\projects\templates\projects\index.html:123
 msgid "Your Email"
 msgstr "Ваша електронна пошта"
 
-#: .\projects\forms.py:8 .\projects\templates\projects\index.html:126
+#: .\projects\forms.py:8 .\projects\templates\projects\index.html:129
 msgid "Your Message"
 msgstr "Ваше повідомлення"
 
@@ -74,8 +74,8 @@ msgid "Switch to Ukrainian"
 msgstr ""
 
 #: .\projects\templates\projects\base.html:66
-msgid "© 2026 DevJournal. All rights reserved."
-msgstr "© 2026 DevJournal. Всі права захищені."
+msgid "All rights reserved."
+msgstr "Всі права захищені."
 
 #: .\projects\templates\projects\index.html:10
 msgid "Welcome to My Portfolio"
@@ -87,8 +87,8 @@ msgstr ""
 "Ознайомтеся з моїми проектами, навичками та досвідом у сфері програмування."
 
 #: .\projects\templates\projects\index.html:12
-msgid "More about me ⬇"
-msgstr "Більше про мене ⬇"
+msgid "More about me"
+msgstr "Більше про мене"
 
 #: .\projects\templates\projects\index.html:17
 msgid "About Me"
@@ -165,25 +165,30 @@ msgstr "Ваше повідомлення було успішно відправ
 msgid "Too many requests. Please try again later."
 msgstr "Занадто багато запитів. Будь ласка, спробуйте пізніше."
 
-#: .\projects\templates\projects\index.html:117
+#: .\projects\templates\projects\index.html:110
+
+msgid "Message could not be sent. Please try again later."
+msgstr "Повідомлення не може бути відправлено. Будь ласка, спробуйте пізніше."
+
+#: .\projects\templates\projects\index.html:120
 msgid "Enter your name"
 msgstr "Введіть ваше ім'я"
 
-#: .\projects\templates\projects\index.html:122
+#: .\projects\templates\projects\index.html:125
 msgid "Enter your email"
 msgstr "Введіть вашу електронну пошту"
 
-#: .\projects\templates\projects\index.html:130
+#: .\projects\templates\projects\index.html:133
 msgid "Write your message"
 msgstr "Напишіть ваше повідомлення"
 
-#: .\projects\templates\projects\index.html:137
+#: .\projects\templates\projects\index.html:140
 msgid "Send Message"
 msgstr "Відправити повідомлення"
 
 #: .\projects\templates\projects\project_detail.html:11
-msgid "← Back to projects"
-msgstr "← Назад до проектів"
+msgid "Back to projects"
+msgstr "Назад до проектів"
 
 #: .\projects\templates\projects\project_detail.html:14
 msgid "Project Case Study"

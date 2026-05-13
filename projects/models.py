@@ -1,5 +1,6 @@
 from django.db import models
 from django.utils.translation import gettext as _
+from cloudinary.models import CloudinaryField
 
 class Technology(models.Model):
     name = models.CharField(max_length=50)
@@ -18,7 +19,7 @@ class Project(models.Model):
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
     
-    image = models.ImageField(upload_to='project/main/', blank=True, null=True)
+    image = CloudinaryField('Image', blank=True, null=True, folder='project/main_images/')
     url = models.URLField(blank=True)
     url_git = models.URLField(blank=True)
     
@@ -39,7 +40,7 @@ class Project(models.Model):
     
 class ProjectImage(models.Model):
     project = models.ForeignKey('Project', on_delete=models.CASCADE, related_name='project_images')
-    image = models.ImageField(upload_to='project/gallery/')
+    image = CloudinaryField('Image', blank=True, null=True, folder='project/gallery/')
         
     def __str__(self):
         return _(f"{self.project.title} image #{self.id}")

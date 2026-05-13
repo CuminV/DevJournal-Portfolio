@@ -26,6 +26,18 @@ class ProjectDetailViewTests(TestCase):
         self.assertEqual(response.status_code, 200)
         self.assertTemplateUsed(response, 'projects/project_detail.html')
         self.assertContains(response, 'Test Project')
+
+    def test_hidden_project_detail_page_returns_404(self):
+        project = Project.objects.create(
+            title='Hidden Project',
+            slug='hidden-project',
+            short_description='This project should not be public.',
+            visible=False,
+        )
+
+        response = self.client.get(reverse('projects:project_detail', args=[project.slug]))
+
+        self.assertEqual(response.status_code, 404)
         
 
 class ContastFormTests(TestCase):

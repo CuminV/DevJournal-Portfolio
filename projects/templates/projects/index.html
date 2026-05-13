@@ -9,7 +9,7 @@
         <div class='hero-content'>
             <h1 class='hero-title'>{% trans "Welcome to My Portfolio" %}</h1>
             <p class='hero-subtitle'>{% trans "Discover my projects, skills, and experience in software development." %}</p>
-            <a class="hero-btn" href="#hero-about">{% trans "More about me ⬇" %}</a>
+            <a class="hero-btn" href="#hero-about">{% trans "More about me" %} &darr;</a>
         </div>
     </section>
     <section class='hero-about' id='hero-about'>
@@ -105,6 +105,9 @@
             {% endif %}
             {% if rate_limited %}
                 <div class="error-message">{% trans "Too many requests. Please try again later." %}</div>
+            {% endif %}
+            {% if email_error %}
+                <div class="error-message">{% trans "Message could not be sent. Please try again later." %}</div>
             {% endif %}
 
             <form method="post" class="contact-form">
