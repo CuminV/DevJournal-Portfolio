@@ -50,7 +50,7 @@
                     {% for technology in project.technologies.all %}
                         <div class="tech-item">
                             <img
-                                src="{% static 'img/' %}{{ technology.slug }}.svg"
+                                src="{{technology.image.url }}"
                                 alt="{{ technology.name }}"
                                 class="tech-icon"
                             >

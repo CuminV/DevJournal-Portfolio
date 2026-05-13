@@ -4,6 +4,7 @@ from cloudinary.models import CloudinaryField
 
 class Technology(models.Model):
     name = models.CharField(max_length=50)
+    image = CloudinaryField('image', blank=True, null=True)
     slug = models.SlugField(max_length=50, unique=True, blank=True)
     visible = models.BooleanField(default=True)
     def __str__(self):

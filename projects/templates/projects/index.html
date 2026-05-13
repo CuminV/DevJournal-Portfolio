@@ -33,7 +33,7 @@
             <div class="stack-icons">
                 {% for technology in technologies %}
                    <div class="stack-item">
-                    <img src="{% static 'img/' %}{{ technology.slug }}.svg"
+                    <img src="{{ technology.image.url }}"
                     alt="{{ technology.name }}"
                     class="stack-icon">
                     <span class="stack-name">{{ technology.name }}</span>
