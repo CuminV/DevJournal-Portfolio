@@ -59,6 +59,7 @@ INSTALLED_APPS = [
      #Other apps
     'honeypot',
     'modeltranslation',
+    'cloudinary_storage',
     
     #My apps
     'projects',
@@ -72,7 +73,6 @@ INSTALLED_APPS = [
     'django.contrib.staticfiles',
     
     #Cloudinary
-    'cloudinary_storage',
     'cloudinary',
 ]
 
@@ -194,21 +194,18 @@ LOCALE_PATHS = [
 MODELTRANSLATION_FALLBACK_LANGUAGES = ('en',)
 
 #Cloudinary and WhiteNoise settings
-cloudinary.config(
-    cloud_name=env('CLOUDINARY_CLOUD_NAME'),
-    api_key=env('CLOUDINARY_API_KEY'),
-    api_secret=env('CLOUDINARY_API_SECRET'),
-)
+CLOUDINARY_STORAGE = {
+    'cloud_name': env('CLOUDINARY_CLOUD_NAME'),
+    'api_key': env('CLOUDINARY_API_KEY'),
+    'api_secret': env('CLOUDINARY_API_SECRET'),
+}
 
 STORAGES = {
     'default': {
         'BACKEND': 'cloudinary_storage.storage.MediaCloudinaryStorage',
     },
     'staticfiles': {
-        'BACKEND': 'whitenoise.storage.CompressedManifestStaticFilesStorage',
-        'OPTIONS': {
-            'manifest_strict': False, 
-        },
-    }
+        "BACKEND": "cloudinary_storage.storage.StaticHashedCloudinaryStorage",
+    },
 }
 
