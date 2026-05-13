@@ -59,8 +59,6 @@ INSTALLED_APPS = [
      #Other apps
     'honeypot',
     'modeltranslation',
-    'cloudinary_storage',
-    'cloudinary',
     
     #My apps
     'projects',
@@ -72,6 +70,10 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
+    
+    #Cloudinary
+    'cloudinary_storage',
+    'cloudinary',
 ]
 
 MIDDLEWARE = [
@@ -210,14 +212,3 @@ STORAGES = {
     }
 }
 
-import sys
-from types import ModuleType
-
-class CompatibilitySettings(ModuleType):
-    def __getattr__(self, name):
-        if name == 'STATICFILES_STORAGE':
-            return 'whitenoise.storage.CompressedManifestStaticFilesStorage'
-        return getattr(sys.modules[__name__], name)
-
-
-sys.modules[__name__].__class__ = CompatibilitySettings
