@@ -19,8 +19,6 @@ import cloudinary
 #Environment variables
 env = environ.Env(
     DEBUG=(bool, False),
-    EMAIL_PORT=(int, 587),
-    DB_PORT=(int, 5432),
     SECURE_SSL_REDIRECT=(bool, False),
     SESSION_COOKIE_SECURE=(bool, False),
     CSRF_COOKIE_SECURE=(bool, False),
@@ -51,6 +49,7 @@ CSRF_COOKIE_SECURE = env('CSRF_COOKIE_SECURE')
 SECURE_HSTS_SECONDS = env('SECURE_HSTS_SECONDS')
 SECURE_HSTS_INCLUDE_SUBDOMAINS = env.bool('SECURE_HSTS_INCLUDE_SUBDOMAINS', default=False)
 SECURE_HSTS_PRELOAD = env.bool('SECURE_HSTS_PRELOAD', default=False)
+SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
 
 
 # Application definition
@@ -158,22 +157,12 @@ MEDIA_URL = 'media/'
 MEDIA_ROOT = os.path.join(BASE_DIR, 'media')
 
 
-# Email settings for Gmail
-EMAIL_BACKEND = "django.core.mail.backends.smtp.EmailBackend"
-EMAIL_HOST = env('EMAIL_HOST')
-EMAIL_PORT = env('EMAIL_PORT')
-EMAIL_USE_TLS = True
-EMAIL_USE_SSL = False
-EMAIL_HOST_USER = env('EMAIL_HOST_USER')
-EMAIL_HOST_PASSWORD = env('EMAIL_HOST_PASSWORD')
-DEFAULT_FROM_EMAIL = EMAIL_HOST_USER
+# Email settings for Brevo API
+BREVO_API_KEY = env('BREVO_API_KEY')
 MY_EMAIL = env('MY_EMAIL')
-EMAIL_TIEOUT = 10
+DEFAULT_FROM_EMAIL = env('DEFAULT_FROM_EMAIL', default=MY_EMAIL)
 
-print("EMAIL_HOST =", os.getenv("EMAIL_HOST"))
-print("EMAIL_PORT =", os.getenv("EMAIL_PORT"))
-print("EMAIL_HOST_USER =", os.getenv("EMAIL_HOST_USER"))
-print("EMAIL_HOST_PASSWORD exists =", bool(os.getenv("EMAIL_HOST_PASSWORD")))
+
 # Honeypot settings
 HONEYPOT_FIELD_NAME = 'contact_hp'  
 

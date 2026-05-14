@@ -33,9 +33,11 @@
             <div class="stack-icons">
                 {% for technology in technologies %}
                    <div class="stack-item">
-                    <img src="{{ technology.image.url }}"
-                    alt="{{ technology.name }}"
-                    class="stack-icon">
+                    {% if technology.image %}
+                        <img src="{{ technology.image.url }}"
+                        alt="{{ technology.name }}"
+                        class="stack-icon">
+                    {% endif %}
                     <span class="stack-name">{{ technology.name }}</span>
                 </div>
                 {% endfor %}

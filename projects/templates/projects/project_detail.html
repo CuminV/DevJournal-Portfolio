@@ -49,11 +49,13 @@
                 <div class="project-tech-list">
                     {% for technology in project.technologies.all %}
                         <div class="tech-item">
-                            <img
-                                src="{{technology.image.url }}"
-                                alt="{{ technology.name }}"
-                                class="tech-icon"
-                            >
+                            {% if technology.image %}
+                                <img
+                                    src="{{ technology.image.url }}"
+                                    alt="{{ technology.name }}"
+                                    class="tech-icon"
+                                >
+                            {% endif %}
                             <span class="project-tech-badge">{{ technology.name }}</span>
                         </div>
                     {% endfor %}
@@ -96,15 +98,17 @@
             {% if project.project_images.all %}
                 <div class="project-gallery">
                     {% for project_image in project.project_images.all %}
-                        <a 
-                        href="{{ project_image.image.url }}" 
-                        class="glightbox project-gallery-image" 
-                        data-gallery="project-gallery">
-                            <img 
-                            src="{{ project_image.image.url }}" 
-                            alt="{{ project.title }} screenshot {{ forloop.counter }}" 
-                            loading="lazy">
-                        </a>
+                        {% if project_image.image %}
+                            <a
+                            href="{{ project_image.image.url }}"
+                            class="glightbox project-gallery-image"
+                            data-gallery="project-gallery">
+                                <img
+                                src="{{ project_image.image.url }}"
+                                alt="{{ project.title }} screenshot {{ forloop.counter }}"
+                                loading="lazy">
+                            </a>
+                        {% endif %}
                     {% endfor %}
                 </div>
             {% else %}

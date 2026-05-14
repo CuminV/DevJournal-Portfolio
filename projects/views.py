@@ -4,9 +4,8 @@ from django.shortcuts import render
 from .models import Project, Technology
 from django.http import HttpRequest, HttpResponse
 from django.shortcuts import get_object_or_404
-from django.core.mail import EmailMessage
 from .forms import ContactForm
-from django.conf import settings
+from .email import send_contact_email
 from honeypot.decorators import check_honeypot
 from django_ratelimit.decorators import ratelimit
 
@@ -34,18 +33,8 @@ def project_list(request: HttpRequest):
                 email = form.cleaned_data['email']
                 message = form.cleaned_data['message']
 
-                subject = f'Django DevJournal | Portfolio from {name}'
-                body = f'You have received a new message from {name} ({email}):\n\n{message}'
-
-                email_message = EmailMessage(
-                    subject=subject,
-                    body=body,
-                    from_email=settings.DEFAULT_FROM_EMAIL,
-                    to=[settings.MY_EMAIL],
-                    reply_to=[email],
-                )
                 try:
-                    email_message.send(fail_silently=False)
+                    send_contact_email(name=name, email=email, message=message)
                 except Exception:
                     logger.exception('Failed to send contact form email.')
                     email_error = True
