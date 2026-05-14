@@ -14,6 +14,7 @@ from pathlib import Path
 import os
 import environ
 import cloudinary
+from django.core.exceptions import ImproperlyConfigured
 
 
 #Environment variables
@@ -110,8 +111,35 @@ WSGI_APPLICATION = 'devjournal.wsgi.application'
 # Database
 # https://docs.djangoproject.com/en/6.0/ref/settings/#databases
 
+DATABASE_URL = next(
+    (
+        os.getenv(variable_name).strip()
+        for variable_name in (
+            'DATABASE_URL',
+            'DATABASE_PRIVATE_URL',
+            'DATABASE_PUBLIC_URL',
+            'POSTGRES_URL',
+            'POSTGRES_PRIVATE_URL',
+            'POSTGRES_PUBLIC_URL',
+        )
+        if os.getenv(variable_name) and os.getenv(variable_name).strip()
+    ),
+    '',
+)
+
+if DATABASE_URL:
+    default_database = env.db_url_config(DATABASE_URL)
+elif DEBUG:
+    default_database = env.db_url_config(f'sqlite:///{BASE_DIR / "db.sqlite3"}')
+else:
+    raise ImproperlyConfigured(
+        'Set DATABASE_URL on the Railway app service. '
+        'If you use Railway Postgres, reference the database variable, '
+        'for example DATABASE_URL=${{Postgres.DATABASE_URL}}.'
+    )
+
 DATABASES = {
-    'default': env.db('DATABASE_URL', default=f'sqlite:///{BASE_DIR / "db.sqlite3"}')
+    'default': default_database,
 }
 
 
