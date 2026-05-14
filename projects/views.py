@@ -13,7 +13,7 @@ from django_ratelimit.decorators import ratelimit
 logger = logging.getLogger(__name__)
 
 
-@ratelimit(key='ip', rate='1/h', method='POST', block=False)
+@ratelimit(key='ip', rate='5/h', method='POST', block=False)
 @check_honeypot
 def project_list(request: HttpRequest):
     projects = Project.objects.filter(visible=True)
