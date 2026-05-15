@@ -231,6 +231,9 @@ cloudinary.config(
     api_secret=env('CLOUDINARY_API_SECRET'),
 )
 
+# django-cloudinary-storage still reads this legacy setting in collectstatic.
+STATICFILES_STORAGE = "cloudinary_storage.storage.StaticHashedCloudinaryStorage"
+
 STORAGES = {
     'default': {
         'BACKEND': 'cloudinary_storage.storage.MediaCloudinaryStorage',
