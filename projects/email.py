@@ -5,6 +5,10 @@ from django.conf import settings
 BREVO_SMTP_EMAIL_URL = 'https://api.brevo.com/v3/smtp/email'
 
 
+class BrevoEmailError(Exception):
+    pass
+
+
 def send_contact_email(*, name: str, email: str, message: str) -> None:
     subject = f'Django DevJournal | Portfolio from {name}'
     body = f'You have received a new message from {name} ({email}):\n\n{message}'
@@ -36,4 +40,9 @@ def send_contact_email(*, name: str, email: str, message: str) -> None:
         json=payload,
         timeout=10,
     )
-    response.raise_for_status()
+    try:
+        response.raise_for_status()
+    except requests.HTTPError as exc:
+        raise BrevoEmailError(
+            f'Brevo API error {response.status_code}: {response.text}'
+        ) from exc

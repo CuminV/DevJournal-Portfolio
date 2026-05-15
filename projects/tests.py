@@ -3,7 +3,8 @@ from django.urls import reverse
 from unittest.mock import patch
 from .models import Project, ProjectImage, Technology
 from .forms import ContactForm
-from .email import BREVO_SMTP_EMAIL_URL, send_contact_email
+from requests import HTTPError
+from .email import BREVO_SMTP_EMAIL_URL, BrevoEmailError, send_contact_email
 
 
 class ProjectListViewTests(TestCase):
@@ -112,4 +113,22 @@ class ContactEmailTests(TestCase):
         self.assertEqual(kwargs['json']['to'][0]['email'], 'owner@example.com')
         self.assertEqual(kwargs['json']['replyTo']['email'], 'john.doe@example.com')
         self.assertIn('Hello, this is a test message.', kwargs['json']['textContent'])
+
+    @override_settings(
+        BREVO_API_KEY='test-brevo-key',
+        DEFAULT_FROM_EMAIL='from@example.com',
+        MY_EMAIL='owner@example.com',
+    )
+    @patch('projects.email.requests.post')
+    def test_send_contact_email_includes_brevo_error_details(self, mock_post):
+        mock_post.return_value.status_code = 401
+        mock_post.return_value.text = '{"message":"unauthorized"}'
+        mock_post.return_value.raise_for_status.side_effect = HTTPError('401 Client Error')
+
+        with self.assertRaisesMessage(BrevoEmailError, 'Brevo API error 401'):
+            send_contact_email(
+                name='John Doe',
+                email='john.doe@example.com',
+                message='Hello, this is a test message.',
+            )
         
