@@ -78,7 +78,6 @@ INSTALLED_APPS = [
 
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
-    'whitenoise.middleware.WhiteNoiseMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
     'django.middleware.locale.LocaleMiddleware',
     'django.middleware.common.CommonMiddleware',
@@ -215,14 +214,12 @@ LOCALE_PATHS = [
 #Modeltranslation settings
 MODELTRANSLATION_FALLBACK_LANGUAGES = ('en',)
 
-#Cloudinary and WhiteNoise settings
+#Cloudinary settings
 cloudinary.config(
     cloud_name=env('CLOUDINARY_CLOUD_NAME'),
     api_key=env('CLOUDINARY_API_KEY'),
     api_secret=env('CLOUDINARY_API_SECRET'),
 )
-
-STATICFILES_STORAGE = "cloudinary_storage.storage.StaticHashedCloudinaryStorage"
 
 STORAGES = {
     'default': {

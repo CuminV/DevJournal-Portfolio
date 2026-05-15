@@ -119,12 +119,20 @@
                     <label class="form-field">
                         <span>{% trans "Your Name" %}</span>
                         <input type="text" name="name" class="contact-input" 
-                        placeholder="{% trans "Enter your name" %}" required>
+                        placeholder="{% trans "Enter your name" %}"
+                        value="{{ form.name.value|default_if_none:'' }}" required>
+                    {% if form.name.errors %}
+                       <small>{{ form.name.errors|striptags }}</small>
+                    {% endif %}
                     </label>
                     <label class="form-field">
                         <span>{% trans "Your Email" %}</span>
                         <input type="email" name="email" class="contact-input" 
-                        placeholder="{% trans "Enter your email" %}" required>
+                        placeholder="{% trans "Enter your email" %}"
+                        value="{{ form.email.value|default_if_none:'' }}" required>
+                    {% if form.email.errors %}
+                       <small>{{ form.email.errors|striptags }}</small>
+                    {% endif %}
                     </label>
                 </div>
                 <label class="form-field">

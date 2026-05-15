@@ -21,6 +21,18 @@ class ProjectListViewTests(TestCase):
 
         self.assertEqual(response.status_code, 200)
         self.assertContains(response, 'Django')
+
+    def test_contact_form_preserves_values_after_validation_error(self):
+        response = self.client.post(reverse('projects:index'), {
+            'name': 'J',
+            'email': 'not-an-email',
+            'message': 'Short',
+            'contact_hp': '',
+        })
+
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, 'value="J"')
+        self.assertContains(response, 'value="not-an-email"')
         
 class ProjectDetailViewTests(TestCase):
     def test_project_detail_page_returns_200(self):
