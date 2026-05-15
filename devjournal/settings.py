@@ -110,21 +110,24 @@ WSGI_APPLICATION = 'devjournal.wsgi.application'
 # Database
 # https://docs.djangoproject.com/en/6.0/ref/settings/#databases
 
-DATABASE_URL = next(
+DATABASE_VARIABLE_NAMES = (
+    'DATABASE_URL',
+    'DATABASE_PRIVATE_URL',
+    'DATABASE_PUBLIC_URL',
+    'POSTGRES_URL',
+    'POSTGRES_PRIVATE_URL',
+    'POSTGRES_PUBLIC_URL',
+)
+
+DATABASE_VARIABLE = next(
     (
-        os.getenv(variable_name).strip()
-        for variable_name in (
-            'DATABASE_URL',
-            'DATABASE_PRIVATE_URL',
-            'DATABASE_PUBLIC_URL',
-            'POSTGRES_URL',
-            'POSTGRES_PRIVATE_URL',
-            'POSTGRES_PUBLIC_URL',
-        )
+        variable_name
+        for variable_name in DATABASE_VARIABLE_NAMES
         if os.getenv(variable_name) and os.getenv(variable_name).strip()
     ),
     '',
 )
+DATABASE_URL = os.getenv(DATABASE_VARIABLE, '').strip() if DATABASE_VARIABLE else ''
 
 if DATABASE_URL:
     default_database = env.db_url_config(DATABASE_URL)
@@ -135,6 +138,13 @@ else:
         'Set DATABASE_URL on the Railway app service. '
         'If you use Railway Postgres, reference the database variable, '
         'for example DATABASE_URL=${{Postgres.DATABASE_URL}}.'
+    )
+
+if not default_database.get('ENGINE'):
+    raise ImproperlyConfigured(
+        f'{DATABASE_VARIABLE or "DATABASE_URL"} is not a valid database URL. '
+        'On Railway, set DATABASE_URL to a resolved Postgres URL or reference '
+        'the Postgres service variable, for example DATABASE_URL=${{Postgres.DATABASE_URL}}.'
     )
 
 DATABASES = {
